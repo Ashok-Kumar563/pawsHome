@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Modern Pet Palette */
+    --background: 30 20% 98%;
+    --foreground: 20 14% 4%;
+    
+    /* Card variables - Default white */
+    --card: 0 0% 100%; 
+    --card-foreground: 20 14% 4%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 4%;
+    
+    /* Primary: Warm Coral */
+    --primary: 12 85% 65%;
+    --primary-foreground: 60 9% 98%;
+    
+    /* Secondary: Soft Sage Green */
+    --secondary: 142 30% 65%;
+    --secondary-foreground: 24 9.8% 10%;
+    
+    /* Accent: Ocean Blue */
+    --accent: 195 65% 65%;
+    --accent-foreground: 24 9.8% 10%;
+    
+    --muted: 30 10% 94%;
+    --muted-foreground: 25 5% 45%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 60 9% 98%;
+    
+    --border: 30 10% 85%;
+    --input: 30 10% 85%;
+    --ring: 12 85% 65%;
+    
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground font-sans antialiased;
+    
+    /* 1. Sets a warm base color */
+    background-color: #fff7f5; 
+
+    /* 2. THE COLORFUL MESH GRADIENT */
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(12, 90%, 85%, 1) 0px, transparent 50%),   /* Soft Coral Top-Left */
+        radial-gradient(at 100% 0%, hsla(142, 70%, 85%, 1) 0px, transparent 50%), /* Minty Green Top-Right */
+        radial-gradient(at 0% 100%, hsla(195, 80%, 85%, 1) 0px, transparent 50%), /* Soft Blue Bottom-Left */
+        radial-gradient(at 100% 100%, hsla(45, 90%, 85%, 1) 0px, transparent 50%); /* Sunny Yellow Bottom-Right */
+
+    /* 3. Keeps the background fixed */
+    background-attachment: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* GLOBAL CARD OVERRIDE
+     This makes all cards (AdoptList, Forms, etc.) semi-transparent
+     so the colorful background shines through vaguely.
+  */
+  .card, 
+  [data-component="card"],
+  .bg-card {
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/40 shadow-sm;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-orange-400 to-yellow-500;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+}
